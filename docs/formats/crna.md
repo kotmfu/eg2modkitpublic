@@ -21,4 +21,5 @@ Counts: Arctic 126, Tropical 1 89, Tropical 2 76, Tropical 3 83.
 
 **Flags.** Values are 16, 18, 22, 50, 54, 82, 83, 86, 114-118, 146-150, 178, 182, 338, 370 and 402. Bits 0x2
 and 0x10 are set on all but 4 records (those 4 hold 16 alone). The bits do not follow the texture index, the 0.25 or
-0.5 word, or the direction. The meaning stays unknown.
+0.5 word, or the direction. Bit meanings: `0x1` directional fade, `0x2` no distance fade, `0x4` no near-plane fade,
+`0x10` group visibility, `0x20`-`0x3E0` = `group` (`flags` >> 5) & 31.

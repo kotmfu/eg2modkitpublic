@@ -94,7 +94,8 @@ E+60  f32          10-50
 ```
 
 Later fields include an RGB colour as three floats and, on some kind-1 lights, a projected texture path
-(`\specialfx\projectors\proj_water_caustics.tga`, `\specialfx\pfx\Test_jb\Caustic1.tga`).
+(`\specialfx\projectors\proj_water_caustics.tga`, `\specialfx\pfx\Test_jb\Caustic1.tga`). Tropical `Caustic1` /
+`Blob_test` hashes match the island's `PLUT` entries.
 
 Animated model (`0x07`), all 335 bytes:
 

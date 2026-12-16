@@ -12,8 +12,8 @@ one prop `0xd` holding:
   a day cycle.
 - `[f32][f32]` (1.5 or 2, 2), three `[f32 x][f32 y][f32 z]` angles in radians, an RGBA colour, then 3 f32.
 - Prop 1: `[u32 n]` + n cubemaps `[u32 hash]` prop 0 `[12 f32 lighting coefficients][path\0]`
-  (`\cubemaps\cubemap_Island2_SunTint.dds`).
-- The hash of the cubemap in use.
+  (`\cubemaps\cubemap_Island2_SunTint.dds`). The hash is KeyHash of the path without extension, with `\` as `/`.
+- The hash of the cubemap in use (KeyHash of the last probe, or 0 when none).
 
 | Preset | Used by |
 |---|---|

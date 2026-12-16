@@ -24,10 +24,12 @@ nodes x 128 bytes        the culling-tree node of INST (4.23): 6 x 4 f32 child b
 | tropical 03 | 7,360 | 2,375 | 5,575 | 1,365 |
 | arctic | 2,221 | 1,481 | 2,426 | 427 |
 
-Ref kinds 0-3 occur; kind-1 indexes stay below the face count.
+Ref kinds 0-3 occur; kind-1 indexes stay below the face count. Each ref is `index << 8 | count`: `count` 0 = child
+node, `count` 1-3 = leaf of that many faces at `index` (every face in exactly one leaf).
 
 **Winding and flags.** Faces wind clockwise seen from their walkable side: of the faces whose normal is
 within 45 degrees of vertical, 19,924 point down by the (v1 - v0) x (v2 - v0) rule and 233 point up. The low flag byte
 takes 13 values: 0x04, 0x2c, 0xac and 0xae (bit 2 set) or 0x02, 0x0a, 0x12, 0x2a, 0x42, 0x52, 0x72, 0x7a (bit 1 set), plus
 0x06. Only bit-1 faces have a non-zero per-face byte (49-255). The high part of the flags (bits 17-22) is 0 or 2-64, mostly
-one bit.
+one bit. Non-zero material hashes also resolve in other `MARE` chunks (e.g. `misc\common.asr`) when absent from the
+island's own.

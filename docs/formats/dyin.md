@@ -18,4 +18,5 @@ m x 64:  [u32 mesh hash][u32 vertices][u32 indices][u32 0][u32 first vertex][u32
 - First vertex and first index step by the mesh's counts (215 and 738 per piece in `misc\common.asr`).
 - `misc\common.asr` holds 14 records and 16 pieces. The package instances hold 3, 2 and 1 records.
 - The name hashes come in consecutive runs (`0b66fc47`, `0b66fc48`, `0b66fc49`), like names ending in 1, 2, 3.
-  They are unresolved.
+  They are unresolved. Every group hash is referenced from `FXPT` emitter refs; two resolve
+  (`OHW_Ranged_PistolLethal`, `OHW_Ranged_BiologistGrenade`).

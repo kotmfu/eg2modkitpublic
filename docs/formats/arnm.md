@@ -17,6 +17,10 @@ tile slots: grid x count * grid z count entries [u32 size] + size bytes of Detou
 ```
 
 The links are Detour off-mesh connections: the per-tile `offMeshConCount` totals equal the link count in every file. The tile slot for tile (x, z) is `x * grid z count + z`. Each tile is a Detour tile with a `VAND` header, version 7.
+Tiles differ from stock Detour: header 100 bytes (block v18) or 104 (v20, with `offMeshConCount2`); polygons 40 bytes
+(Detour 32) with separate `area`/`type`; off-mesh connections 40 bytes (Detour 36). Navmesh coordinates are negated
+world coordinates. Every volume covers one door footprint in the same file (COMA state `Closed`), except the seven
+prison-cell objects in `benchmark.scenario`.
 
 Build block, from the start of the block:
 
@@ -29,8 +33,8 @@ Build block, from the start of the block:
 | 16 | u32 `0x5c13d641` ("Default") |
 | 45 | u32 4 |
 | 49 | Recast settings, f32 unless noted: cell size 0.14, cell height 0.1, agent height 1.8, agent radius 0.28, max climb 0.5, max slope 45, 0, 20, 6, 1.3, u32 6 (verts per poly), 8, 1.5, u32 28 (tile size in cells) |
-| 112 | u32 grid cell count (= x count * z count) |
-| 117 | u32 max tiles (1024 or 512), u32 max polys per tile (4096 or 8192) |
+| 112 | u32 maxTiles (= x count * z count) |
+| 117 | u32 maxPolys per tile (1024 or 512), u32 lookup (next power of two ≥ maxTiles: 4096 or 8192) |
 | 125 | f32 x,y,z origin, f32 tile width 3.92, f32 tile depth 3.92 |
 | 145 | u32 grid x count, u32 grid z count (62 x 66 Crown Gold, 63 x 107 Montañas Gemelas, 57 x 103 Caine Key, 93 x 67 Arctic) |
 | 153 | f32 x,y,z minimum, f32 x,y,z maximum |
