@@ -7,15 +7,15 @@ Part of the [file format reference](../REFERENCE.md): [4.36 Animation and skelet
 ```
 u32 29
 u32 version                   201 (2845), 203 (1), 205 (2)
-u32 x                         non-zero on skinned characters (3544); 0 otherwise
+u32 x                         non-zero: vertices in model space; 0: vertices in the joint frame
 u32 bones
 model name\0 padded to 4
 bones x u32                   parent index (bone 0 = 0, otherwise below the bone's own index)
 bones x 28                    bind pose: f32 position x3, f32 quaternion x, y, z, w
 u8  0 or 1
-bones x { name\0 padded to 4, u8 0 or 1, u32 size, size bytes of geometry }
+bones x { name\0 padded to 4, u8 0 or 1, u32 size, size bytes of collision mesh }
 if 203: f32 x 6               bounds, xmin xmax ymin ymax zmin zmax (FA_BodyFull_AllAnimBones)
-if 205: u32 size, size bytes  a second geometry block (Liberty_Hand, Loot_Trojan_Horse)
+if 205: u32 size, size bytes  a second collision mesh (Liberty_Hand, Loot_Trojan_Horse)
 bones x u32                   mirror bone (bn_L_upLeg <-> bn_R_upLeg); high bit set on the last bone in 44 skinned models
 u32 1 (9 on 10 models)
 u32 rig hash                  KeyHash of the model name on single-bone props; a shared id on character rigs
@@ -24,7 +24,7 @@ tail                          91 bytes, then material variant sets (below)
 ```
 
 - Characters carry their full rig (81 bones on `MA_BodyNone_Forger`) and no geometry in the chunk; their mesh lives in `RSCF`.
-- Props carry their geometry inside the bone records (the `size` field). Most props have one bone named like the model.
+- Props carry collision meshes inside the bone records (the `size` field). Most props have one bone named like the model.
 - The bind-pose quaternions are unit length in every instance. Bone 0 of a character is `bn_pelvis` at height 0.83
   (-Y up).
 - Rig hashes match the `HCAN` rig field.
@@ -32,7 +32,7 @@ tail                          91 bytes, then material variant sets (below)
 **Tail.** It follows the bone hashes and has 91 fixed bytes. The fields are byte-aligned.
 
 ```
-+0   f32, f32                 0 on 2724; draw distances on the rest (100, 90, 400; pairs like 800 and 200)
++0   f32 draw limit, f32      0 on 2724 (unlimited); else skip when scaled camera distance exceeds the first (100, 90, 400; pairs like 800 and 200)
 +8   u32 3                    LOD count
 +12  3 x [f32 distance][u32 last bone]
 +36  u32                      2 to 74, unknown

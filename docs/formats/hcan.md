@@ -58,9 +58,9 @@ u32 n, n x object             [u32 2][u32 class hash][u32 size][size bytes, prop
 | bits 28-31 | | Key reduction level, probably (below) |
 
 Bits 8-15 do not change the layout. Every clip with `0x0600` set also has flag `0x01` (6551 of 6551). Every clip with
-`0x0800` set has flag `0x08` except 4. Clips with only `0x10` mix all four combinations. These are probably the
-export options that requested the per-bone and bounds blocks. `0x0600` is the common value on the 63- to 115-bone
-genius and henchman rigs; `0x0800` alone is the common value on the 71-bone minion rigs.
+`0x0800` set has flag `0x08` except 4. Clips with only `0x10` mix all four combinations. `0x0600` means the keys are
+offsets from the rest pose. `0x0600` is the common value on the 63- to 115-bone genius and henchman rigs; `0x0800`
+alone is the common value on the 71-bone minion rigs.
 
 **Key encoding.**
 

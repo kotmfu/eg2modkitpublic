@@ -23,7 +23,7 @@ Uppercase tags mark engine chunks and lowercase tags mark game data. Chunks sit 
 | `GUAT` | GUI layout ([4.21](../REFERENCE.md#421-gui-layouts-guat)) |
 | `GUAP`, `FONT`, `FNTK` | GUI parameters, fonts, kerning ([4.37](../REFERENCE.md#437-gui-fonts-input-and-stats)) |
 | `DLLN`, `DLEV`, `DLET`, `DLLT` | Dialogue lines, events and templates ([4.32](../REFERENCE.md#432-sound-and-dialogue)) |
-| `PSKY`, `FOG `, `PLUT`, `PHEN`, `NAV1`, `PBRV`, `OCMH`, `CT*`, `FX*` | Island sky, fog, colour grade, physics mesh, navmesh stub, probe volume, occlusion, cutscenes and effects ([4.33](../REFERENCE.md#433-effects-and-cutscenes), [4.34](../REFERENCE.md#434-island-level-chunks-and-entities)) |
+| `PSKY`, `FOG `, `PLUT`, `PHEN`, `NAV1`, `PBRV`, `OCMH`, `CT*`, `FX*` | Island sky, fog, colour grade, physics mesh, navmesh stub (no mesh; real nav is `ARNM`), probe volume, occlusion, cutscenes and effects ([4.33](../REFERENCE.md#433-effects-and-cutscenes), [4.34](../REFERENCE.md#434-island-level-chunks-and-entities)) |
 | `bsnf`, `ARNM`, `dtvs`, `stsy`, `ttsy`, `DYMG`, `DLIG`, `SMXG`, `ATIG` | Map and save state |
 | `rpkg` | Package manifest ([4.4](../REFERENCE.md#44-packages-rpkg)) |
 | other lowercase | Data objects ([4.3](../REFERENCE.md#43-data-objects-and-properties)) |
